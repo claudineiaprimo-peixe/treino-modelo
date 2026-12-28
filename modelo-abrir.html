@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meu Treino</title><link rel="manifest" href="modelo-abrir.webmanifest"><link rel="icon" href="modelo-icon-192.png"><link rel="apple-touch-icon" href="modelo-icon-192.png"><meta name="theme-color" content="#0A0A0A">
+<style>html,body{height:100%;margin:0;background:#0A0A0A;color:#F5F5F5;font:16px system-ui,sans-serif}body{display:flex;align-items:center;justify-content:center}</style></head>
+<body>Abrindo...
+<script>
+(async()=>{
+ let best=0;
+ try{const r=await Promise.all(Array.from({length:28},(_,i)=>{const n=i+3;return fetch('modelo-app-'+n+'.html',{method:'HEAD',cache:'no-store'}).then(x=>x.ok?n:0).catch(()=>0)}));best=Math.max(...r)}catch(e){}
+ let v=best||parseInt(localStorage.getItem('modelo.ver')||'0')||3;
+ try{localStorage.setItem('modelo.ver',v)}catch(e){}
+ location.replace('modelo-app-'+v+'.html');
+})();
+</script></body></html>
